@@ -1,0 +1,21 @@
+name: Unzip project
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip and commit
+        run: |
+          unzip -q ai-mastery-arabia(1).zip -d /tmp/x
+          rm ai-mastery-arabia.zip
+          mv /tmp/x/ai-mastery-arabia/.github/workflows/ci.yml ./ci.yml
+          rm -rf /tmp/x/ai-mastery-arabia/.github
+          cp -a /tmp/x/ai-mastery-arabia/. .
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A
+          git commit -m "Add project files"
+          git push
