@@ -9,7 +9,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Unzip and commit
         run: |
-          unzip -q ai-mastery-arabia(1).zip -d /tmp/x
+          unzip -q ai-mastery-arabia.zip -d /tmp/x
           rm ai-mastery-arabia.zip
           mv /tmp/x/ai-mastery-arabia/.github/workflows/ci.yml ./ci.yml
           rm -rf /tmp/x/ai-mastery-arabia/.github
