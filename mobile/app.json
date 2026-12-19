@@ -1,0 +1,13 @@
+{
+  "expo": {
+    "name": "AI Mastery Arabia",
+    "slug": "ai-mastery-arabia",
+    "scheme": "aimastery",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "ios": { "supportsTablet": true, "bundleIdentifier": "com.aimasteryarabia.app" },
+    "android": { "package": "com.aimasteryarabia.app" },
+    "plugins": ["expo-secure-store"]
+  }
+}

@@ -1,0 +1,35 @@
+# تشغيل محلي:  cp .env.example .env  (واضبط JWT_SECRET)  ثم:  docker compose up --build
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: aima
+      POSTGRES_PASSWORD: aima
+      POSTGRES_DB: aima
+    ports:
+      - "5432:5432"
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+      # تُنفَّذ تلقائياً عند أول إنشاء للقاعدة فقط، بترتيب الأسماء
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+      - ./database/seed.sql:/docker-entrypoint-initdb.d/02_seed.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U aima -d aima"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build: ./backend
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql://aima:aima@db:5432/aima
+      ENV: development
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+
+volumes:
+  dbdata:
