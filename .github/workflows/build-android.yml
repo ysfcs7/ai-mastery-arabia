@@ -29,6 +29,12 @@ jobs:
         run: |
           npm install
           npx expo install --fix
+      - name: فحص حزمة JavaScript (يكشف سبب الفشل)
+        shell: bash
+        working-directory: mobile
+        env:
+          EXPO_PUBLIC_API_URL: ${{ inputs.api_url }}
+        run: npx expo export --platform android --output-dir /tmp/jsbundle 2>&1 | tail -n 60
       - name: توليد مشروع Android
         working-directory: mobile
         run: npx expo prebuild --platform android --no-install
