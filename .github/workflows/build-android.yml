@@ -5,7 +5,11 @@ on:
     inputs:
       api_url:
         description: "عنوان الخادم (https://...)"
-        required: true
+        required: false
+        default: "https://example.com"
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -33,7 +37,12 @@ jobs:
         env:
           EXPO_PUBLIC_API_URL: ${{ inputs.api_url }}
         run: ./gradlew assembleRelease -PreactNativeArchitectures=arm64-v8a --no-daemon
-      - uses: actions/upload-artifact@v4
-        with:
-          name: ai-mastery-arabia-apk
-          path: mobile/android/app/build/outputs/apk/release/*.apk
+      - name: نشر الـAPK في Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          echo "ملفات APK الموجودة:"
+          find mobile/android -name "*.apk" -print
+          APK=$(find mobile/android -name "*.apk" | head -n 1)
+          test -n "$APK" || { echo "لم يُعثر على أي ملف APK"; exit 1; }
+          gh release create "apk-${{ github.run_number }}" "$APK" --title "APK رقم ${{ github.run_number }}" --notes "بُني تلقائياً من GitHub Actions"
